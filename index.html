@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Media vocabulary – word families and collocations</title>
+<meta name="claude:search" content="Interactive vocabulary practice for English learners in upper secondary school with two exercises on one page. In the first, students type the missing noun, verb and adjective of a word family; in the second, they match media verbs like to spread or to fact-check with suitable noun phrases by tapping or dragging. Instant feedback, hints and a clean card layout. Also known as word formation table or collocation matching game.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f6fa; --surface: #ffffff; --text: #1b2230; --muted: #566073; --border: #cfd6e2;
+  --accent: #2c5fd6; --accent-soft: #e2eafc; --ok-bg: #dcf3e3; --ok-text: #11592a; --ok-border: #86cf9d;
+  --bad-bg: #fde6e4; --bad-text: #a8231b; --bad-border: #e8a39e; --given-bg: #e9ecf2; --chip-bg: #ffffff;
+  --rev-bg: #fff2d6; --rev-text: #7a5200; --shadow: rgba(20, 30, 60, 0.10); --btn-text: #ffffff;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11151c; --surface: #1a202b; --text: #e8ecf4; --muted: #a2adc0; --border: #323c4d;
+    --accent: #7ea2ff; --accent-soft: #24304f; --ok-bg: #173a24; --ok-text: #a9e6bb; --ok-border: #2f7a4a;
+    --bad-bg: #4a1f1c; --bad-text: #ffb4ad; --bad-border: #8a3d38; --given-bg: #2a3242; --chip-bg: #232b39;
+    --rev-bg: #4a3a12; --rev-text: #ffd98a; --shadow: rgba(0, 0, 0, 0.45); --btn-text: #0d1320;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11151c; --surface: #1a202b; --text: #e8ecf4; --muted: #a2adc0; --border: #323c4d;
+  --accent: #7ea2ff; --accent-soft: #24304f; --ok-bg: #173a24; --ok-text: #a9e6bb; --ok-border: #2f7a4a;
+  --bad-bg: #4a1f1c; --bad-text: #ffb4ad; --bad-border: #8a3d38; --given-bg: #2a3242; --chip-bg: #232b39;
+  --rev-bg: #4a3a12; --rev-text: #ffd98a; --shadow: rgba(0, 0, 0, 0.45); --btn-text: #0d1320;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.45;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 10; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 14px 40px; }
+h1 { font-size: 1.35rem; margin: 18px 0 10px; }
+.nav { display: flex; gap: 8px; margin-bottom: 12px; }
+.tab {
+  flex: 1; font: inherit; font-weight: 650; padding: 10px 12px; border-radius: 10px; cursor: pointer;
+  background: var(--surface); color: var(--text); border: 1.5px solid var(--border);
+}
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--btn-text); }
+.intro p { margin: 4px 0; color: var(--muted); }
+[hidden] { display: none !important; }
+
+/* word families */
+.fam-head, .fam-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.fam-head { font-weight: 700; padding: 6px 4px; margin-top: 10px; }
+.fam-row { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px; margin-bottom: 8px; }
+.cellbox label { display: none; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+.given, .fixed {
+  box-sizing: border-box; width: 100%; padding: 9px 10px; border-radius: 8px; font-weight: 700;
+  background: var(--given-bg); border: 1.5px solid var(--border); min-height: 42px;
+}
+.fixed { color: var(--muted); font-weight: 500; }
+input.ans {
+  box-sizing: border-box; width: 100%; font: inherit; padding: 9px 10px; border-radius: 8px; min-height: 42px;
+  background: var(--chip-bg); color: var(--text); border: 1.5px solid var(--border);
+}
+input.ans:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+input.ans.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); font-weight: 650; }
+input.ans.bad { background: var(--bad-bg); color: var(--bad-text); border-color: var(--bad-border); }
+input.ans.rev { background: var(--rev-bg); color: var(--rev-text); border-color: var(--rev-text); }
+.bonus-title { margin: 18px 0 6px; font-weight: 700; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; align-items: center; }
+button.primary, button.secondary {
+  font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; cursor: pointer; min-height: 42px;
+}
+button.primary { border: 0; background: var(--accent); color: var(--btn-text); }
+button.secondary { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+#famMsg { font-weight: 600; min-height: 1.3em; margin: 4px 0; }
+#famMsg.ok { color: var(--ok-text); } #famMsg.bad { color: var(--bad-text); }
+.done { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--ok-bg); border: 1.5px solid var(--ok-border); color: var(--text); }
+.done h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--ok-text); }
+@media (max-width: 699px) {
+  .fam-head { display: none; }
+  .fam-row { grid-template-columns: 1fr; gap: 6px; }
+  .cellbox label { display: block; }
+}
+
+/* collocations */
+.bank-wrap {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px; margin: 12px 0; padding: 10px 12px; box-shadow: 0 2px 8px var(--shadow);
+}
+.status { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-size: 0.9rem; margin-bottom: 8px; }
+.status strong { font-weight: 650; }
+#msg { min-height: 1.3em; font-weight: 600; }
+#msg.ok { color: var(--ok-text); } #msg.bad { color: var(--bad-text); }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; max-height: 32vh; overflow-y: auto; padding: 2px; }
+.chip {
+  font: inherit; font-size: 0.98rem; padding: 7px 12px; border-radius: 999px; cursor: grab;
+  background: var(--chip-bg); color: var(--text); border: 1.5px solid var(--border); touch-action: manipulation;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.selected { background: var(--accent-soft); border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+.chip.shake { animation: shake 0.4s; border-color: var(--bad-text); background: var(--bad-bg); }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .chip.shake { animation: none; } }
+.verbs { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 700px) { .verbs { grid-template-columns: 1fr 1fr; } }
+.verb { background: var(--surface); border: 2px dashed var(--border); border-radius: 12px; padding: 10px 12px; min-height: 74px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.verb:hover, .verb:focus-visible { border-color: var(--accent); outline: none; }
+.verb.over, .verb.ready { border-color: var(--accent); background: var(--accent-soft); }
+.verb .label { font-weight: 700; font-size: 1.05rem; }
+.verb .label span { color: var(--muted); font-weight: 500; }
+.placed-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.placed { background: var(--ok-bg); color: var(--ok-text); border: 1.5px solid var(--ok-border); border-radius: 999px; padding: 4px 11px; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Media vocabulary</h1>
+  <nav class="nav" aria-label="Exercises">
+    <button type="button" class="tab" id="tab-families" aria-selected="true">1 Word families</button>
+    <button type="button" class="tab" id="tab-collocations" aria-selected="false">2 Collocations</button>
+  </nav>
+
+  <!-- 1 WORD FAMILIES -->
+  <section id="view-families">
+    <div class="intro">
+      <p>In each row one form is given (grey). Type the missing forms. For verbs you can write “to inform” or just “inform”.</p>
+    </div>
+    <div class="fam-head" aria-hidden="true"><div>noun</div><div>verb</div><div>adjective</div></div>
+    <div id="famRows"></div>
+    <div class="bonus-title">Bonus</div>
+    <div id="famBonus"></div>
+    <div class="actions">
+      <button type="button" class="primary" id="famCheck">Check my answers</button>
+      <button type="button" class="secondary" id="famHint">Show first letters</button>
+      <button type="button" class="secondary" id="famSolve">Show solutions</button>
+      <button type="button" class="secondary" id="famReset">Start again</button>
+    </div>
+    <div id="famMsg" role="status" aria-live="polite"></div>
+    <section class="done" id="famDone" hidden>
+      <h2>✓ All word families complete!</h2>
+      <p>Next: practise the verbs from our collection in the second exercise.</p>
+      <button type="button" class="primary" id="toColl">Go to collocations</button>
+    </section>
+  </section>
+
+  <!-- 2 COLLOCATIONS -->
+  <section id="view-collocations" hidden>
+    <div class="intro">
+      <p>Tap a phrase, then tap the verb it goes with. On a computer you can also drag and drop.</p>
+      <p>Some phrases fit more than one verb. One correct match is enough.</p>
+    </div>
+    <section class="bank-wrap" aria-label="Phrases to match">
+      <div class="status">
+        <span><strong id="count">0</strong> / <span id="total">0</span> placed</span>
+        <span>Mistakes: <strong id="mistakes">0</strong></span>
+        <span id="msg" role="status" aria-live="polite"></span>
+      </div>
+      <div class="bank" id="bank"></div>
+    </section>
+    <div class="verbs" id="verbs"></div>
+    <section class="done" id="done" hidden>
+      <h2>✓ All phrases placed!</h2>
+      <p>Next task: choose <strong>three</strong> collocations and write three sentences about your own media use. Two sentences are true, one is a lie. Your partner guesses which one is the lie.</p>
+      <button class="primary" id="restart" type="button">Start again</button>
+    </section>
+  </section>
+</div>
+
+<script>
+(function () {
+  /* ---------- router ---------- */
+  var VIEWS = ["families", "collocations"];
+  function showView(name) {
+    if (VIEWS.indexOf(name) === -1) name = "families";
+    VIEWS.forEach(function (v) {
+      document.getElementById("view-" + v).hidden = (v !== name);
+      document.getElementById("tab-" + v).setAttribute("aria-selected", v === name ? "true" : "false");
+    });
+  }
+  function currentFromHash() { return (location.hash || "").replace("#", ""); }
+  function setView(name) {
+    try { location.hash = name; } catch (e) {}
+    showView(name);
+  }
+  VIEWS.forEach(function (v) { document.getElementById("tab-" + v).addEventListener("click", function () { setView(v); }); });
+  window.addEventListener("hashchange", function () { showView(currentFromHash()); });
+  document.getElementById("toColl").addEventListener("click", function () { setView("collocations"); window.scrollTo(0, 0); });
+
+  /* ---------- word families ---------- */
+  // each cell: {t: display text, ok: [normalised accepted answers without leading "to "], given: true}
+  function G(t) { return { t: t, given: true }; }
+  function C(t, ok) { return { t: t, ok: ok }; }
+  var FIXED = { fixed: true };
+  var MAIN = [
+    { n: C("information", ["information"]), v: G("to inform"), a: C("informative", ["informative"]) },
+    { n: G("influence"), v: C("to influence", ["influence"]), a: C("influential", ["influential"]) },
+    { n: C("entertainment", ["entertainment"]), v: C("to entertain", ["entertain"]), a: G("entertaining") },
+    { n: G("addiction"), v: C("to be addicted to", ["be addicted to", "be addicted", "addict"]), a: C("addicted / addictive", ["addicted", "addictive"]) },
+    { n: C("communication", ["communication"]), v: G("to communicate"), a: C("communicative", ["communicative"]) },
+    { n: C("creativity", ["creativity", "creation"]), v: C("to create", ["create"]), a: G("creative") },
+    { n: C("comparison", ["comparison"]), v: G("to compare"), a: C("comparable / comparative", ["comparable", "comparative"]) },
+    { n: C("inspiration", ["inspiration"]), v: C("to inspire", ["inspire"]), a: G("inspiring") },
+    { n: G("distraction"), v: C("to distract", ["distract"]), a: C("distracting", ["distracting", "distracted"]) },
+    { n: C("imagination", ["imagination"]), v: G("to imagine"), a: C("imaginative", ["imaginative", "imaginary"]) }
+  ];
+  var BONUS = [
+    { n: G("persuasion"), v: C("to persuade", ["persuade"]), a: C("persuasive", ["persuasive"]) },
+    { n: C("consumption", ["consumption", "consumer"]), v: G("to consume"), a: FIXED },
+    { n: C("manipulation", ["manipulation"]), v: C("to manipulate", ["manipulate"]), a: G("manipulative") }
+  ];
+  var LABELS = { n: "noun", v: "verb", a: "adjective" };
+  var famInputs = [];   // {el, cell}
+  var famMsg = document.getElementById("famMsg");
+  function famSay(t, cls) { famMsg.textContent = t; famMsg.className = cls || ""; }
+  function norm(s) {
+    s = (s || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/[.!]$/, "");
+    if (s.indexOf("to ") === 0) s = s.slice(3);
+    return s;
+  }
+  function buildRows(rows, host) {
+    rows.forEach(function (r) {
+      var row = document.createElement("div");
+      row.className = "fam-row";
+      ["n", "v", "a"].forEach(function (k) {
+        var cell = r[k];
+        var box = document.createElement("div");
+        box.className = "cellbox";
+        var lab = document.createElement("label");
+        lab.textContent = LABELS[k];
+        box.appendChild(lab);
+        if (cell.given) {
+          var g = document.createElement("div"); g.className = "given"; g.textContent = cell.t; box.appendChild(g);
+        } else if (cell.fixed) {
+          var f = document.createElement("div"); f.className = "fixed"; f.textContent = "– (no word needed)"; box.appendChild(f);
+        } else {
+          var inp = document.createElement("input");
+          inp.type = "text"; inp.className = "ans";
+          inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "none");
+          inp.setAttribute("autocorrect", "off"); inp.setAttribute("spellcheck", "false");
+          inp.setAttribute("aria-label", LABELS[k] + " for " + (r.n.given ? r.n.t : r.v.given ? r.v.t : r.a.t));
+          inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); famCheck(); } });
+          inp.addEventListener("input", function () { if (inp.classList.contains("bad")) inp.classList.remove("bad"); });
+          box.appendChild(inp);
+          famInputs.push({ el: inp, cell: cell });
+        }
+        row.appendChild(box);
+      });
+      host.appendChild(row);
+    });
+  }
+  buildRows(MAIN, document.getElementById("famRows"));
+  buildRows(BONUS, document.getElementById("famBonus"));
+
+  function famCheck() {
+    var correct = 0, wrong = 0, empty = 0;
+    famInputs.forEach(function (o) {
+      if (o.el.classList.contains("rev")) return;
+      var v = norm(o.el.value);
+      if (!v) { empty++; return; }
+      if (o.cell.ok.indexOf(v) !== -1) { o.el.classList.remove("bad"); o.el.classList.add("ok"); o.el.readOnly = true; }
+      else { o.el.classList.add("bad"); }
+    });
+    famInputs.forEach(function (o) {
+      if (o.el.classList.contains("rev")) return;
+      if (o.el.classList.contains("ok")) correct++; else if (o.el.classList.contains("bad")) wrong++;
+    });
+    var total = famInputs.length;
+    var parts = [correct + " of " + total + " correct"];
+    if (wrong) parts.push(wrong + " to check again (✗)");
+    if (empty) parts.push(empty + " still empty");
+    famSay(parts.join(" · "), wrong ? "bad" : (correct === total ? "ok" : ""));
+    var allOk = famInputs.every(function (o) { return o.el.classList.contains("ok"); });
+    document.getElementById("famDone").hidden = !allOk;
+  }
+  function famHint() {
+    famInputs.forEach(function (o) {
+      if (o.el.classList.contains("ok") || o.el.classList.contains("rev")) return;
+      var t = o.cell.t, k = t.indexOf("to ") === 0 ? 4 : 1;
+      o.el.placeholder = t.slice(0, k) + "…";
+    });
+    famSay("First letters shown in the empty boxes.", "");
+  }
+  function famSolve() {
+    famInputs.forEach(function (o) {
+      if (o.el.classList.contains("ok")) return;
+      o.el.value = o.cell.t; o.el.classList.remove("bad"); o.el.classList.add("rev"); o.el.readOnly = true;
+    });
+    famSay("Solutions shown (yellow). Press “Start again” to try once more.", "");
+  }
+  function famReset() {
+    famInputs.forEach(function (o) {
+      o.el.value = ""; o.el.placeholder = ""; o.el.readOnly = false; o.el.className = "ans";
+    });
+    document.getElementById("famDone").hidden = true;
+    famSay("", "");
+  }
+  document.getElementById("famCheck").addEventListener("click", famCheck);
+  document.getElementById("famHint").addEventListener("click", famHint);
+  document.getElementById("famSolve").addEventListener("click", famSolve);
+  document.getElementById("famReset").addEventListener("click", famReset);
+
+  /* ---------- collocations ---------- */
+  var VERBS = [
+    { id: "sp", text: "to spread" }, { id: "fo", text: "to follow" }, { id: "st", text: "to spend time on" },
+    { id: "fc", text: "to fact-check" }, { id: "ad", text: "to be addicted to" }, { id: "di", text: "to get distracted by" },
+    { id: "dd", text: "to doomscroll through" }, { id: "in", text: "to inform yourself about" },
+    { id: "sh", text: "to show" }, { id: "inf", text: "to influence" }
+  ];
+  var CHIPS = [
+    { text: "fake news", ok: ["sp"] }, { text: "information", ok: ["sp"] }, { text: "rumours", ok: ["sp"] },
+    { text: "propaganda", ok: ["sp"] }, { text: "influencers", ok: ["fo"] }, { text: "accounts", ok: ["fo"] },
+    { text: "the news", ok: ["fo", "fc", "in"] }, { text: "social media", ok: ["st", "ad", "dd"] },
+    { text: "apps", ok: ["st", "ad"] }, { text: "my phone", ok: ["st", "ad"] }, { text: "sources", ok: ["fc"] },
+    { text: "posts", ok: ["fc", "dd", "sp"] }, { text: "scrolling", ok: ["ad"] }, { text: "notifications", ok: ["di"] },
+    { text: "messages", ok: ["di", "sp"] }, { text: "videos", ok: ["di", "ad"] }, { text: "bad news", ok: ["dd"] },
+    { text: "headlines", ok: ["dd", "fc"] }, { text: "current events", ok: ["in"] }, { text: "a topic", ok: ["in"] },
+    { text: "different opinions", ok: ["sh", "in"] }, { text: "different perspectives", ok: ["sh", "in"] },
+    { text: "opinions", ok: ["inf", "sh"] }, { text: "followers", ok: ["inf"] }, { text: "young people", ok: ["inf"] }
+  ];
+  CHIPS.forEach(function (c, i) { c.id = "c" + i; });
+
+  var placed = {}, order = [], mistakes = 0, selected = null, dragging = null, lastShake = null;
+  var bankEl = document.getElementById("bank"), verbsEl = document.getElementById("verbs"), msgEl = document.getElementById("msg");
+  var countEl = document.getElementById("count"), mistakesEl = document.getElementById("mistakes"), doneEl = document.getElementById("done");
+  document.getElementById("total").textContent = CHIPS.length;
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function chipById(id) { for (var i = 0; i < CHIPS.length; i++) if (CHIPS[i].id === id) return CHIPS[i]; return null; }
+  function verbById(id) { for (var i = 0; i < VERBS.length; i++) if (VERBS[i].id === id) return VERBS[i]; return null; }
+  function say(text, cls) { msgEl.textContent = text; msgEl.className = cls || ""; }
+
+  function attempt(chipId, verbId) {
+    var chip = chipById(chipId), verb = verbById(verbId);
+    if (!chip || !verb || placed[chipId]) return;
+    if (chip.ok.indexOf(verbId) !== -1) {
+      placed[chipId] = verbId; selected = null;
+      say("✓ “" + verb.text + " " + chip.text + "”", "ok");
+    } else {
+      mistakes++; lastShake = chipId;
+      say("✗ “" + verb.text + " " + chip.text + "” doesn’t fit. Try another verb.", "bad");
+    }
+    dragging = null; render();
+  }
+
+  function render() {
+    bankEl.innerHTML = "";
+    order.forEach(function (id) {
+      if (placed[id]) return;
+      var c = chipById(id);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (selected === id ? " selected" : "");
+      b.textContent = c.text; b.draggable = true; b.setAttribute("data-id", id);
+      b.setAttribute("aria-pressed", selected === id ? "true" : "false");
+      b.addEventListener("click", function () {
+        selected = (selected === id) ? null : id;
+        if (selected) say("“" + c.text + "” selected. Now tap a verb.", ""); else say("", "");
+        render();
+      });
+      b.addEventListener("dragstart", function (e) {
+        dragging = id;
+        try { e.dataTransfer.setData("text/plain", id); e.dataTransfer.effectAllowed = "move"; } catch (err) {}
+      });
+      b.addEventListener("dragend", function () { dragging = null; });
+      bankEl.appendChild(b);
+    });
+    if (!bankEl.children.length) {
+      var p = document.createElement("span"); p.textContent = "No phrases left."; p.style.color = "var(--muted)"; bankEl.appendChild(p);
+    }
+    verbsEl.innerHTML = "";
+    VERBS.forEach(function (v) {
+      var d = document.createElement("div");
+      d.className = "verb" + (selected ? " ready" : ""); d.tabIndex = 0; d.setAttribute("role", "button");
+      d.setAttribute("aria-label", v.text + (selected ? ": place selected phrase here" : ""));
+      var lab = document.createElement("div"); lab.className = "label";
+      lab.appendChild(document.createTextNode(v.text + " "));
+      var dots = document.createElement("span"); dots.textContent = "…"; lab.appendChild(dots);
+      d.appendChild(lab);
+      var list = document.createElement("div"); list.className = "placed-list";
+      CHIPS.forEach(function (c) {
+        if (placed[c.id] === v.id) { var s = document.createElement("span"); s.className = "placed"; s.textContent = "✓ " + c.text; list.appendChild(s); }
+      });
+      d.appendChild(list);
+      d.addEventListener("click", function () { if (selected) attempt(selected, v.id); else say("Pick a phrase from the box first.", ""); });
+      d.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && selected) { e.preventDefault(); attempt(selected, v.id); } });
+      d.addEventListener("dragover", function (e) { e.preventDefault(); d.classList.add("over"); });
+      d.addEventListener("dragleave", function () { d.classList.remove("over"); });
+      d.addEventListener("drop", function (e) {
+        e.preventDefault(); d.classList.remove("over");
+        var id = dragging;
+        try { id = e.dataTransfer.getData("text/plain") || id; } catch (err) {}
+        if (id) attempt(id, v.id);
+      });
+      verbsEl.appendChild(d);
+    });
+    var n = Object.keys(placed).length;
+    countEl.textContent = n; mistakesEl.textContent = mistakes; doneEl.hidden = n !== CHIPS.length;
+    if (n === CHIPS.length) say("Well done!", "ok");
+    if (lastShake) {
+      var el = bankEl.querySelector('[data-id="' + lastShake + '"]');
+      if (el) { el.classList.add("shake"); el.addEventListener("animationend", function () { el.classList.remove("shake"); }); }
+      lastShake = null;
+    }
+  }
+  function start() {
+    placed = {}; mistakes = 0; selected = null; dragging = null;
+    order = shuffle(CHIPS.map(function (c) { return c.id; }));
+    say("", ""); render();
+  }
+  document.getElementById("restart").addEventListener("click", start);
+  start();
+
+  showView(currentFromHash());
+})();
+</script>
+</body>
+</html>
